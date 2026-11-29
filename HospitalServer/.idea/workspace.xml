@@ -5,8 +5,26 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="5b354ee7-b7b3-4f2e-9b2b-03c4b7e05a85" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/oiakushev/hospital/dto/AuthResponse.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/oiakushev/hospital/dto/AuthResponse.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../HospitalClient/src/main/java/org/oyakushev/hospitalclient/api/ApiClient.java" beforeDir="false" afterPath="$PROJECT_DIR$/../HospitalClient/src/main/java/org/oyakushev/hospitalclient/api/ApiClient.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../HospitalClient/src/main/java/org/oyakushev/hospitalclient/api/AuthApiService.java" beforeDir="false" afterPath="$PROJECT_DIR$/../HospitalClient/src/main/java/org/oyakushev/hospitalclient/api/AuthApiService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../HospitalClient/src/main/java/org/oyakushev/hospitalclient/controller/LoginController.java" beforeDir="false" afterPath="$PROJECT_DIR$/../HospitalClient/src/main/java/org/oyakushev/hospitalclient/controller/LoginController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/oiakushev/hospital/SpringSecurityConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/oiakushev/hospital/SpringSecurityConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/oiakushev/hospital/controller/AuthController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/oiakushev/hospital/controller/BloodController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/oiakushev/hospital/controller/BloodController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/oiakushev/hospital/controller/ExaminationController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/oiakushev/hospital/controller/ExaminationController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/oiakushev/hospital/controller/MedicalTestController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/oiakushev/hospital/controller/MedicalTestController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/oiakushev/hospital/controller/PatientController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/oiakushev/hospital/controller/PatientController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/oiakushev/hospital/controller/PersonalController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/oiakushev/hospital/controller/PersonalController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/oiakushev/hospital/controller/PressureController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/oiakushev/hospital/controller/PressureController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/oiakushev/hospital/controller/VaccinationController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/oiakushev/hospital/controller/VaccinationController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/oiakushev/hospital/dto/AuthRequest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/oiakushev/hospital/dto/AuthResponse.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/oiakushev/hospital/repository/JwtAuthException.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/oiakushev/hospital/repository/JwtTokenRepository.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/oiakushev/hospital/service/PersonalService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/oiakushev/hospital/service/PersonalService.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/org/oiakushev/hospital/service/PersonalServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/oiakushev/hospital/service/PersonalServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/application.properties" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -40,9 +58,16 @@
     &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
     &quot;git-widget-placeholder&quot;: &quot;main&quot;,
     &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;/home/alex/JavaWorkspace/HospitalApp/HospitalServer&quot;
+    &quot;last_opened_file_path&quot;: &quot;/home/alex/JavaWorkspace/hospital-app/HospitalServer&quot;
   }
 }</component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-2fc7cc6b9a17-intellij.indexing.shared.core-IU-253.31033.145" />
+      </set>
+    </attachedChunks>
+  </component>
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
       <changelist id="5b354ee7-b7b3-4f2e-9b2b-03c4b7e05a85" name="Changes" comment="" />

@@ -4,6 +4,8 @@ import org.oyakushev.hospitalclient.HospitalApplication;
 import org.oyakushev.hospitalclient.dto.MessageResponse;
 
 import java.io.IOException;
+import java.net.Authenticator;
+import java.net.PasswordAuthentication;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
@@ -17,30 +19,35 @@ public enum ApiClient {
     private static final String BASE_URL = "http://localhost:8080/";
     private static final Duration DEFAULT_TIMEOUT = Duration.ofMinutes(1);
 
-    private static final String AUTH_HEADER = "Authorization";
-
-    private final HttpClient httpClient;
-    private String authHeaderValue;
+    private HttpClient httpClient;
 
     ApiClient() {
-        httpClient = HttpClient.newBuilder()
+        httpClient = preBuildClient().build();
+    }
+
+    private HttpClient.Builder preBuildClient() {
+        return HttpClient.newBuilder()
                 .version(HttpClient.Version.HTTP_1_1)
                 .followRedirects(HttpClient.Redirect.NORMAL)
-                .connectTimeout(Duration.ofSeconds(20))
-                .build();
+                .connectTimeout(Duration.ofSeconds(20));
     }
 
     HttpRequest.Builder preBuildRequest(String apiEndpointUrl) {
-        HttpRequest.Builder resBuilder =  HttpRequest.newBuilder()
+        return HttpRequest.newBuilder()
                 .uri(URI.create(ApiClient.BASE_URL+apiEndpointUrl))
                 .timeout(DEFAULT_TIMEOUT)
                 .header("Content-Type", "application/json");
+    }
 
-        if (authHeaderValue != null) {
-            resBuilder.header("Authorization", authHeaderValue);
-        }
-
-        return resBuilder;
+    void httpBasicAuth(String uname, String password) {
+        httpClient = preBuildClient()
+                .authenticator(new Authenticator() {
+                    @Override
+                    protected PasswordAuthentication getPasswordAuthentication() {
+                        return new PasswordAuthentication(uname, password.toCharArray());
+                    }
+                })
+                .build();
     }
 
     Optional<String> sendAndGetBody(HttpRequest request) throws IOException, InterruptedException {
@@ -49,8 +56,6 @@ public enum ApiClient {
         System.out.println("\nResponse\n" + response.statusCode() + "\n" + response.body());
 
         if (response.body() != null && response.statusCode() == 200) {
-            response.headers().firstValue(AUTH_HEADER).ifPresent((value) -> authHeaderValue = value);
-
             return Optional.of(response.body());
         } else if (response.statusCode() >= 400 && response.statusCode() < 500) {
             MessageResponse errorMessageResponse =
@@ -63,6 +68,6 @@ public enum ApiClient {
     }
 
     void clearAuthToken() {
-        authHeaderValue = null;
+        httpClient = preBuildClient().build();
     }
 }

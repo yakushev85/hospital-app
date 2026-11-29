@@ -1,17 +1,10 @@
 package org.oiakushev.hospital.service;
 
 import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpServletResponse;
-import org.oiakushev.hospital.UserIsLockedException;
-import org.oiakushev.hospital.UserNotFoundException;
-import org.oiakushev.hospital.WrongPasswordException;
-import org.oiakushev.hospital.dto.AuthRequest;
-import org.oiakushev.hospital.dto.AuthResponse;
 import org.oiakushev.hospital.dto.ChangePasswordRequest;
 import org.oiakushev.hospital.dto.PersonalRequest;
 import org.oiakushev.hospital.model.Personal;
 import org.oiakushev.hospital.model.PersonalRole;
-import org.oiakushev.hospital.repository.JwtTokenRepository;
 import org.oiakushev.hospital.repository.PageablePersonalRepository;
 import org.oiakushev.hospital.repository.PersonalRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -32,7 +25,7 @@ public class PersonalServiceImpl implements PersonalService {
     private PageablePersonalRepository pageablePersonalRepository;
 
     @Autowired
-    private JwtTokenRepository jwtTokenRepository;
+    private BCryptPasswordEncoder passwordEncoder;
 
     @Override
     public Page<Personal> getAll(Pageable pageable) {
@@ -60,8 +53,6 @@ public class PersonalServiceImpl implements PersonalService {
 
     @Override
     public Personal update(Long id, PersonalRequest personalRequest) {
-        BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
-
         Personal modifyPersonal = getById(id);
 
         if (personalRequest.getUsername() != null)
@@ -85,7 +76,6 @@ public class PersonalServiceImpl implements PersonalService {
 
     @Override
     public void createAdmin() {
-        BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
         Personal adminAccount = new Personal();
         adminAccount.setUsername("admin");
         adminAccount.setPassword(passwordEncoder.encode("Change1234"));
@@ -99,55 +89,8 @@ public class PersonalServiceImpl implements PersonalService {
     }
 
     @Override
-    public void logout(HttpServletRequest request) {
-        Personal personal = jwtTokenRepository.auth(request, PersonalRole.Viewer);
-        if (personal != null) {
-            personal.setToken("");
-            personalRepository.save(personal);
-        }
-    }
-
-    @Override
-    public Personal auth(HttpServletRequest request, PersonalRole personalRole) {
-        return jwtTokenRepository.auth(request, personalRole);
-    }
-
-    @Override
-    public AuthResponse loginUser(AuthRequest authRequest, HttpServletRequest request, HttpServletResponse response)
-            throws UserNotFoundException, WrongPasswordException, UserIsLockedException {
-        Personal resolvedPersonal = findByUsername(authRequest.getUsername());
-
-        if (resolvedPersonal != null) {
-            BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
-
-            if (!passwordEncoder.matches(authRequest.getPassword(), resolvedPersonal.getPassword())) {
-                throw new WrongPasswordException();
-            }
-
-            if (resolvedPersonal.getRole() < 0) {
-                throw new UserIsLockedException();
-            }
-
-            request.setAttribute("user", resolvedPersonal.getUsername());
-            String token = jwtTokenRepository.generateToken(request);
-            jwtTokenRepository.saveToken(token, request, response);
-
-            AuthResponse authResponse = new AuthResponse();
-            authResponse.setId(resolvedPersonal.getId());
-            authResponse.setUsername(resolvedPersonal.getUsername());
-            authResponse.setRole(PersonalRole.fromIndex(resolvedPersonal.getRole()).toString());
-
-            return authResponse;
-        } else {
-            throw new UserNotFoundException();
-        }
-    }
-
-    @Override
     public void changePassword(ChangePasswordRequest changePasswordRequest, HttpServletRequest request) {
-        Personal personal = jwtTokenRepository.auth(request, PersonalRole.Viewer);
-
-        BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
+        Personal personal = personalRepository.findByUsername(request.getUserPrincipal().getName());
 
         if (!passwordEncoder.matches(changePasswordRequest.getOldPassword(), personal.getPassword())) {
             throw new IllegalArgumentException("Wrong old password.");

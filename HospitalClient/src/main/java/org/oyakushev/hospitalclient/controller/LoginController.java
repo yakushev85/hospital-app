@@ -7,10 +7,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import org.oyakushev.hospitalclient.HospitalApplication;
-import org.oyakushev.hospitalclient.dto.AuthRequest;
-import org.oyakushev.hospitalclient.dto.AuthResponse;
-import org.oyakushev.hospitalclient.dto.MessageResponse;
-import org.oyakushev.hospitalclient.dto.PersonalRole;
+import org.oyakushev.hospitalclient.dto.*;
 
 public class LoginController {
     public TextField loginUsername;
@@ -34,16 +31,16 @@ public class LoginController {
     }
 
     private void loginUser(AuthRequest authRequest) {
-        Task<AuthResponse> loginTask = new Task<>() {
+        Task<PersonalResponse> loginTask = new Task<>() {
             @Override
-            protected AuthResponse call() throws Exception {
+            protected PersonalResponse call() throws Exception {
                 return HospitalApplication.getInstance().getAuthApiService().loginUser(authRequest);
             }
 
             @Override
             protected void succeeded() {
                 loginButton.setDisable(false);
-                String userRole = getValue().getRole();
+                String userRole = PersonalRole.fromIndex(getValue().getRole()).getTitle();
 
                 HospitalApplication.getInstance().setPersonalRole(PersonalRole.valueOf(userRole));
                 HospitalApplication.getInstance().setUsername(getValue().getUsername());
@@ -52,7 +49,7 @@ public class LoginController {
 
             @Override
             protected void failed() {
-                errorText.setText(getException().getMessage());
+                errorText.setText("Wrong username or password.");
                 loginButton.setDisable(false);
             }
         };

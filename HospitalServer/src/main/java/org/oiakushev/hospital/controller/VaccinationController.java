@@ -25,27 +25,24 @@ public class VaccinationController {
                                                       @RequestParam(name="size", defaultValue = "10") Integer size,
                                                       HttpServletRequest request) {
         return vaccinationService.findByPersonalId(
-                personalService.auth(request, PersonalRole.Viewer).getId(),
+                personalService.findByUsername(request.getUserPrincipal().getName()).getId(),
                 PageRequest.of(page, size));
     }
 
     @RequestMapping(value = "/{id}", method = RequestMethod.GET)
-    public VaccinationResponse getById(@PathVariable Long id, HttpServletRequest request) {
-        personalService.auth(request, PersonalRole.Viewer);
+    public VaccinationResponse getById(@PathVariable Long id) {
         return vaccinationService.getById(id);
     }
 
     @RequestMapping(value = "", method = RequestMethod.POST)
     public VaccinationResponse add(@RequestBody VaccinationRequest vaccinationRequest, HttpServletRequest request) {
-        return vaccinationService.add(vaccinationRequest, personalService.auth(request, PersonalRole.Nurse).getId());
+        return vaccinationService.add(vaccinationRequest, personalService.findByUsername(request.getUserPrincipal().getName()).getId());
     }
 
     @RequestMapping(value = "/patients/{id}", method = RequestMethod.GET)
     public Page<VaccinationResponse> findByPatientId(@RequestParam(name="page", defaultValue = "0") Integer page,
                                                @RequestParam(name="size", defaultValue = "10") Integer size,
-                                               @PathVariable Long id,
-                                               HttpServletRequest request) {
-        personalService.auth(request, PersonalRole.Viewer);
+                                               @PathVariable Long id) {
         return vaccinationService.findByPatientId(id, PageRequest.of(page, size));
     }
 }
